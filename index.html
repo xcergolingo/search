@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Video Search Engine</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>GoLingo | Search Sentences &amp; Movies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     /* Base styling */
     body {
@@ -236,18 +236,26 @@
         padding: 20px; /* slightly more padding on larger screens */
       }
     }
-  </style>
+  
+/* GoLingo visual refresh */
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% 0%,#ffe8c9 0,transparent 32%),radial-gradient(ellipse at 0% 20%,#bdeaff 0,transparent 42%),linear-gradient(155deg,#e8f7ff,#f5f2ff 65%,#e6fbf4);color:#183452;padding:0 16px;min-height:100dvh}
+.header{max-width:860px;text-align:left;padding:22px 0 12px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:48px;height:48px;object-fit:contain;margin:0;border-radius:13px}.brand-name{display:block;font-size:29px;font-weight:850;letter-spacing:-1.5px;line-height:1.1;color:#1265b8}.tagline{display:block;font-size:11px;font-weight:750;line-height:1.5;color:#7842bd}.tagline b{color:#087f86}.menu{margin-left:auto;position:relative}.menu summary{list-style:none;cursor:pointer;font-size:30px;line-height:1;padding:8px 12px;border-radius:14px;background:#ffffffbb;color:#174b80}.menu summary::-webkit-details-marker{display:none}.menu nav{position:absolute;right:0;top:100%;width:190px;background:white;border-radius:16px;box-shadow:0 12px 36px #234c7826;padding:8px;z-index:5}.menu nav a{display:block;padding:12px;border-radius:10px}.menu nav a:hover{background:#eaf6ff}
+.hero{width:100%;max-width:860px;padding:24px 4px 18px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#126b9e;text-transform:uppercase}.title{font-size:clamp(30px,6vw,48px);line-height:1.08;letter-spacing:-1.5px;color:#173f70;margin:8px 0}.title em{font-style:normal;color:#7950c6}.hero p{margin:10px 0 0;color:#46627e;font-size:15px;max-width:540px}
+.search-container{max-width:860px;flex:0 0 auto;margin:0 auto 16px;padding:20px;border:1px solid #fff;border-radius:24px;background:#ffffffd9;box-shadow:0 12px 40px #4275a51a}
+.search-box,.control{border:1px solid #d7e5f2;border-radius:13px;background:#f5faff;color:#183452;min-height:48px;margin:6px 0 12px;font:inherit}.search-box{font-size:17px;padding:16px}.search-box:focus,.control:focus{outline:3px solid #a7dcff;outline-offset:1px}.label{font-weight:750;color:#385879;font-size:13px}.search-button{width:100%;align-self:stretch;border-radius:14px;background:linear-gradient(110deg,#087bd8,#6750c7);font-weight:750;box-shadow:0 5px 14px #2472c32b}.search-button:hover{background:linear-gradient(110deg,#086bbd,#5842b1)}
+.results:empty,.pagination:empty{display:none}.result-item{border:1px solid #dceaf6;border-radius:18px;padding:16px;box-shadow:0 4px 16px #315c8510}.result-item:hover{transform:none}.result-content p{font-size:19px;font-weight:650;margin:0 0 10px;overflow-wrap:anywhere}.result-content a{display:inline-block;color:#1767b0;font-size:13px;margin-top:6px}.video-embed{border-radius:12px;display:block;aspect-ratio:16/9;max-height:none;background:#14263a}.add-btn{background:#087e75;border-radius:12px;font-weight:700}.add-btn:disabled{opacity:.6}.vote-btn{background:#edf5fc;border-radius:12px;margin-right:4px}.vote-value{font-size:13px;color:#526d86}.delete-button{border-radius:12px}.pagination button{border-radius:12px;background:#176dc0}.pagination button:disabled{background:#e1eaf2;color:#66798b}footer{color:#526d86;margin-top:auto;padding:20px 0}.flex-row{gap:12px}.flex-column{flex:1;min-width:0}.flex-column[style*="none"]{flex:none}
+@media(max-width:599px){.search-container{padding:16px}.hero{padding-top:18px}.flex-row{gap:0}.header{padding-top:16px}}
+</style>
 </head>
 <body>
-  <div class="header">
-    <a href="https://www.golingoapp.com/">
-      <img src="site-logo.png" alt="Logo" class="logo">
-    </a>
-    <h1 class="title">Let's Learn Language Together with AI</h1>
-  </div>
-
-  <div class="search-container" id="searchContainer">
-    <input type="text" id="searchQuery" class="search-box" placeholder="Search...">
+  <header class="header">
+<a class="brand" href="https://www.golingoapp.com/"><img src="site-logo.png" alt="" class="logo"><span><span class="brand-name">GoLingo</span><span class="tagline">Learn with AI &amp; Games. <b>Play to Learn.</b></span></span></a>
+<details class="menu"><summary aria-label="Navigation menu">☰</summary><nav><a href="https://www.golingoapp.com/">Home</a><a href="https://xcergolingo.github.io/games/">Play games</a><a href="https://vendor.golingoapp.com/">Upload videos</a></nav></details>
+</header>
+<section class="hero"><span class="eyebrow">Discover · Watch · Learn</span><h1 class="title">Find your next <em>language lesson.</em></h1><p>Explore real sentences and movie clips in the language you’re learning.</p></section>
+<div class="search-container" id="searchContainer">
+    <input type="text" id="searchQuery" class="search-box" placeholder="Search words, sentences or movies…" aria-label="Search words, sentences or movies">
 
     <div class="flex-row">
       <div class="flex-column" id="lang-flex-column">
@@ -295,13 +303,13 @@
       </div>
     </div>
 
-    <button class="search-button" onclick="searchMovies()">Search</button>
+    <button class="search-button" onclick="searchMovies()">Search lessons</button>
 
     <div id="results" class="results"></div>
     <div id="pagination" class="pagination"></div>
   </div>
 
-  <footer>© 2025 GoLingoApp</footer>
+  <footer>© GoLingo</footer>
 
   <script>
     let currentPage = 1,
