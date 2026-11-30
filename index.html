@@ -347,6 +347,26 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
     for(const id of ['game-learning','game-primary']){
       for(const [code,name] of Object.entries(gameLanguages)){const o=document.createElement('option');o.value=code;o.textContent=name;gd(id).appendChild(o);}
     }
+    function detectScriptLanguage(s){
+      if(/[\u3040-\u30ff]/u.test(s))return 'ja';
+      if(/[\uac00-\ud7af\u1100-\u11ff]/u.test(s))return 'ko';
+      if(/[\u0e00-\u0e7f]/u.test(s))return 'th';
+      if(/[\u0590-\u05ff]/u.test(s))return 'he';
+      if(/[\u0370-\u03ff]/u.test(s))return 'el';
+      return '';
+    }
+    async function detectGameSource(sentence,token){
+      let code=detectScriptLanguage(sentence);
+      if(!code && globalThis.LanguageDetector?.create){
+        try{const detector=await LanguageDetector.create();try{const results=await detector.detect(sentence);const best=results[0];if(best?.confidence>=0.65)code=normalizeGameLang(best.detectedLanguage);}finally{detector.destroy?.();}}catch(e){}
+      }
+      if(token!==gameGeneration || !gd('game-lesson-dialog').open)return;
+      if(gameLanguages[code]){
+        gameSource=code;gd('game-learning').value=code;gd('game-primary').value=code==='en'?'es':'en';
+        gd('game-sentence').value=sentence;
+        gd('game-translate-status').textContent='Detected '+gameLanguages[code]+'. You can change the language if needed.';
+      }else{gd('game-translate-status').textContent='Could not reliably detect the original language. Please select it manually.';}
+    }
     function openGameLesson(item,index){
       gameGeneration++;gameItem=item;gameIndex=index;
       gameSource=normalizeGameLang(item.lang || item.language || item.language_code || fixedLang || gd('languageSelect').value);
@@ -358,9 +378,12 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
       gd('game-translation').value='';
       gd('game-translate-status').textContent=gameSource?'':'Original language is unknown. Verify the learning language and sentence.';
       gd('game-lesson-dialog').showModal();
+      if(!gameSource)detectGameSource(item.sentence,gameGeneration);
+      else gd('game-translate-status').textContent='Original language: '+gameLanguages[gameSource]+'.';
     }
     for(const id of ['game-learning','game-primary'])gd(id).addEventListener('change',()=>{
       gameGeneration++;gd('game-translation').value='';
+      if(!gameSource && id==='game-learning'){gameSource=gd(id).value;gd('game-sentence').value=gameItem.sentence;}
       if(id==='game-learning')gd('game-sentence').value=gd(id).value===gameSource?gameItem.sentence:'';
       gd('game-translate-status').textContent='Check the sentence and translation for your selected languages.';
     });
